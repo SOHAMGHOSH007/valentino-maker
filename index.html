@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Make Your Valentino 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;}
+body{background:linear-gradient(#fff0f5,#ffe6f0);color:#ff4d88;text-align:center;overflow-x:hidden;}
+.page{min-height:100vh;display:none;flex-direction:column;justify-content:center;align-items:center;padding:20px;}
+.active{display:flex;}
+input,textarea{width:90%;max-width:400px;padding:12px;margin:8px;border-radius:25px;border:2px solid #ff99bb;text-align:center;}
+textarea{height:70px;}
+button{padding:12px 30px;border:none;border-radius:30px;background:#ff4d88;color:#fff;font-size:1.1rem;margin:10px;cursor:pointer;}
+.no{background:#ffd6e6;color:#ff4d88;}
+img{width:260px;border-radius:20px;margin:15px;box-shadow:0 10px 25px rgba(255,77,136,.3);}
+
+@keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(-12px)}50%{transform:translateX(12px)}75%{transform:translateX(-12px)}100%{transform:translateX(0)}}
+.shake{animation:shake .15s infinite;}
+
+.heart{position:fixed;bottom:-20px;font-size:20px;animation:float 6s linear infinite;}
+@keyframes float{from{transform:translateY(0);opacity:1}to{transform:translateY(-110vh);opacity:0}}
+</style>
+</head>
+<body>
+
+<!-- FORM -->
+<div class="page active" id="form">
+<h1>Create Your Love Website ❤️</h1>
+<input id="yourName" placeholder="Your Name">
+<input id="secret" placeholder="Partner's Secret Name">
+<input type="file" id="imgUpload" accept="image/*">
+<input type="file" id="musicUpload" accept="audio/*">
+<textarea id="m1" placeholder="Message 1"></textarea>
+<textarea id="m2" placeholder="Message 2"></textarea>
+<textarea id="m3" placeholder="Message 3"></textarea>
+<button onclick="build()">Create 💖</button>
+</div>
+
+<!-- PROPOSAL -->
+<div class="page" id="p1">
+<h1>Will you be my Valentine? 🥹❤️</h1>
+<button onclick="go('p1','p2')">YES</button>
+</div>
+
+<!-- PASSWORD -->
+<div class="page" id="p2">
+<h1>Enter your name 💕</h1>
+<input id="check">
+<button onclick="verify()">Continue</button>
+</div>
+
+<!-- LOVE -->
+<div class="page" id="p3">
+<h1 id="title"></h1>
+<img id="photo">
+<p id="t1"></p>
+<p id="t2"></p>
+<p id="t3"></p>
+<button onclick="go('p3','p4')">Continue ➜</button>
+</div>
+
+<!-- QUESTION -->
+<div class="page" id="p4">
+<h1>Will U be my VALENTINO ❤️?</h1>
+<button onclick="go('p4','p5')">YES</button>
+<button class="no" onclick="shake()">NO</button>
+</div>
+
+<!-- FINAL -->
+<div class="page" id="p5">
+<div style="font-size:9rem;">💐</div>
+<h1>I LOVE YOU SO SO MUCH</h1>
+<h1>MY UNIVERSE</h1>
+</div>
+
+<audio id="music" loop></audio>
+
+<script>
+let DATA={},imgURL="",musicURL="";
+
+function build(){
+DATA={
+name:yourName.value,
+secret:secret.value.toLowerCase(),
+msg:[m1.value,m2.value,m3.value]
+};
+
+const img=imgUpload.files[0];
+const music=musicUpload.files[0];
+
+if(img){
+const r=new FileReader();
+r.onload=e=>imgURL=e.target.result;
+r.readAsDataURL(img);
+}
+
+if(music){
+const r2=new FileReader();
+r2.onload=e=>musicURL=e.target.result;
+r2.readAsDataURL(music);
+}
+
+go('form','p1');
+}
+
+function verify(){
+if(check.value.toLowerCase()===DATA.secret){
+title.innerText=DATA.name+" ❤️";
+t1.innerText=DATA.msg[0];
+t2.innerText=DATA.msg[1];
+t3.innerText=DATA.msg[2];
+photo.src=imgURL;
+music.src=musicURL;
+music.play();
+go('p2','p3');
+setInterval(heart,300);
+}else{
+alert("Sorry! This love is not for you ❤️");
+}
+}
+
+function go(a,b){
+document.getElementById(a).classList.remove("active");
+document.getElementById(b).classList.add("active");
+}
+
+function shake(){
+document.body.classList.add("shake");
+setTimeout(()=>document.body.classList.remove("shake"),700);
+}
+
+function heart(){
+const h=document.createElement("div");
+h.className="heart";
+h.innerText="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+}
+</script>
+
+</body>
+</html>
